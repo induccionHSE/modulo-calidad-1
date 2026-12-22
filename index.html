@@ -70,6 +70,7 @@ table{border-collapse:collapse;width:100%;font-size:16px;background:var(--papel)
 .op{background:#fff;border:2px solid #A9BACD;border-radius:8px;padding:9px 16px;min-height:44px;font-weight:600;font-size:16px;text-align:left}
 .op:hover:not(:disabled){border-color:var(--azul2);background:#EEF6FB}.op.si{background:var(--verde);border-color:var(--verde);color:#fff}.op.no{border-color:var(--rojo);color:var(--rojo);background:#FDF0EE}
 .fb{margin:10px 0 0!important;font-weight:400!important;font-size:16px}.fb b{color:var(--verde)}.fb.mal b{color:var(--rojo)}
+.mejora{border-left:0;border:2px solid var(--ocre);padding:24px;margin:26px 0}.mejora p{margin:6px 0 18px}a.btn{display:inline-block;text-decoration:none}
 .objs{display:grid;grid-template-columns:1fr 1fr;gap:6px 34px;padding-left:28px;margin:14px 0}.objs li::marker{font-weight:700;color:var(--azul2)}.objs .hot{font-weight:700;color:var(--ocre)}
 .autor{margin-top:56px;padding-top:16px;border-top:1px solid var(--linea);color:#66768A;font-size:14px}
 .fodo{display:inline-block;font:800 15px var(--tit);color:#fff;background:var(--azul);border-radius:6px;padding:4px 9px}
@@ -115,9 +116,9 @@ form{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:760px}
 
 <template id="l0">
   <div class="hero"><div class="t"><h1>Riesgos, oportunidades <em>y no conformidades</em></h1>
-  <p>Un módulo para que los problemas de su proceso se resuelvan de fondo y no vuelvan a aparecer.</p>
+  <p>Un módulo para líderes y equipos de trabajo, para que los problemas de su proceso se resuelvan de fondo y no vuelvan a aparecer.</p>
   <button class="btn" data-sig>Empezar</button></div><img src="assets/equipo.webp" width="1080" height="600" alt="Líderes de PBI y Nikoil celebran con tres operadores"></div>
-  <div class="datos"><div><b>45 minutos</b><span>A su ritmo. Puede pausar: el avance se guarda en este navegador.</span></div><div><b>Usted o su equipo</b><span>Con una persona que apruebe, el proceso queda al día.</span></div><div><b>Certificado al correo</b><span>Apruebe la evaluación con <span class="min">80</span> % o más.</span></div></div>
+  <div class="datos"><div><b>45 minutos</b><span>A su ritmo. Puede pausar: el avance se guarda en este navegador.</span></div><div><b>Para líderes y sus equipos</b><span>Lo hace el líder y cada integrante de su equipo de trabajo.</span></div><div><b>Certificado al correo</b><span>Apruebe la evaluación con <span class="min">80</span> % o más.</span></div></div>
 </template>
 
 <template id="l1">
@@ -194,6 +195,7 @@ form{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:760px}
   <h3>Cinco compromisos para 2027</h3><p>Marque cada uno cuando tenga claro cómo lo va a cumplir.</p>
   <div class="act" id="act"></div>
   <div class="idea"><p><b>Meta 2027:</b> cerrar el 80 % de las acciones.</p></div>
+  <div id="mejora"></div>
 </template>
 
 <template id="l8"><h2>Evaluación</h2><div id="ev"></div></template>
@@ -278,7 +280,10 @@ function ordenar(){
   if(S.hechas.includes(6))enOrden();
   c.append(ul,fb);
 }
+// el enlace de la app llega del servidor al aprobar; no se escribe en esta página porque el repositorio es público
+const tarjetaMejora=u=>el('div',{class:'caja mejora'},el('h3',{},'Conozca la aplicación de acciones para la mejora'),el('p',{},'Es la que usaremos desde el 1 de enero de 2027. Entre a explorarla; por favor, no registre acciones de prueba.'),el('a',{class:'btn',href:u,target:'_blank',rel:'noopener noreferrer'},'Explorar la aplicación'));
 function compromisos(){
+  $('#mejora').append(S.mejora?tarjetaMejora(S.mejora):el('p',{},'Al aprobar la evaluación verá aquí el botón para explorar la aplicación.'));
   const c=$('#act');c.append(el('h3',{},'Me comprometo a'));const C=['Registrar todo hallazgo en la app, con su fuente.','Registrar el análisis de causa en 8 días, o en 2 si el RAM es muy alto.','Armar el plan por tareas, sin pasar la fecha límite.','Cerrar con evidencias, dentro del plazo que da el RAM.','Leer las alertas de los lunes y actuar esa misma semana.'];
   C.forEach(t=>{const i=el('input',{type:'checkbox',onchange:()=>{if([...c.querySelectorAll('input')].every(x=>x.checked))completar(7)}});i.checked=S.hechas.includes(7);c.append(el('label',{class:'comp'},i,el('span',{},t)))});
 }
@@ -328,7 +333,8 @@ function examen(x){
 function resultado(r){
   const z=$('#ev'),c=el('div',{class:'res',role:'status'},el('div',{class:'num'},r.puntaje+' %'));z.replaceChildren(el('div',{style:'height:22px'}),c);scrollTo(0,0);
   if(r.aprobo){completar(8);
-    c.append(el('h2',{},'Aprobó. Su proceso queda al día.'),el('p',{},r.enviado?`Enviamos el certificado ${r.codigo} a ${r.correo}. Si no lo ve, revise la carpeta de correo no deseado.`:`Su aprobación quedó registrada con el código ${r.codigo}. El certificado tardará un poco más en llegar a ${r.correo}.`));
+    c.append(el('h2',{},r.rol==='Líder del proceso'?'¡Aprobó! Su proceso queda al día.':'¡Aprobó! Gracias por sumarse con su equipo.'),el('p',{},r.enviado?`Enviamos el certificado ${r.codigo} a ${r.correo}. Si no lo ve, revise la carpeta de correo no deseado.`:`Su aprobación quedó registrada con el código ${r.codigo}. El certificado tardará un poco más en llegar a ${r.correo}.`));
+    if(r.mejora&&/^https:\/\/script\.google\.com\//.test(r.mejora)){S.mejora=r.mejora;guardar();z.append(tarjetaMejora(r.mejora))}
     if(r.explicaciones.length)z.append(el('h3',{style:'margin:34px 0 6px'},'Lo que falló, explicado'),...r.explicaciones.map(e=>el('div',{class:'it'},el('p',{},e.pregunta),el('p',{class:'fb'},el('b',{},e.correcta+'. '),e.porque))));
   }else{
     c.append(el('h2',{},'Aún no. Está cerca.'),el('p',{},`Acertó ${r.buenas} de ${r.total} y necesita ${info.minimo} %. Repase estos temas y vuelva a intentarlo; las preguntas cambiarán.`));
