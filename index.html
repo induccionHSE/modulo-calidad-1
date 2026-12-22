@@ -311,7 +311,7 @@ const CAR={
  [EX]:['Evalúa prospectos para aumentar las reservas y la producción.',[[GC,'contratos comerciales'],[CM,'empresas de servicios disponibles'],[HS,'programas ambientales y de seguridad']],[[DI,'planes de perforación y propuestas de trabajo en pozos'],[GG,'reportes de reservas y evaluación de prospectos']]],
  [DI]:['Planea, ejecuta y controla el desarrollo de las reservas de hidrocarburos.',[[EX,'planes de perforación'],[CM,'bienes y servicios contratados'],[GH,'personal para la operación'],[EE,'requerimientos y licencias']],[[GC,'reportes y pronósticos de producción'],[EE,'informes en las fechas exigidas'],[GG,'indicadores, costos y gastos']]]};
 const enNik=x=>x===OP?DI:x; // en Nikoil la producción está en Desarrollo e Ingeniería
-const DEL={'Comercial':GC,'Compras y logística':CM,'Ambiental':HS,'HSQ PBI':HS,'HSQ Omega / Nikoil':HS,'Desarrollo e ingeniería':DI,'Exploración':EX,'Gestión Gerencial':GG,'Asuntos Legales':AL,'Operaciones':OP,'Mantenimiento':MT,'IT':IT,'Gestión Humana':GH};
+const DEL={'Comercial':GC,'Comercial Nikoil':GC,'Compras y logística':CM,'Ambiental':HS,'HSQ PBI':HS,'HSQ Omega / Nikoil':HS,'Desarrollo e ingeniería':DI,'Exploración':EX,'Gestión Gerencial':GG,'Asuntos Legales':AL,'Operaciones':OP,'Mantenimiento':MT,'IT':IT,'Gestión Humana':GH};
 const AP={t:'¿Quién le entrega a quién?',d:'Estas entregas existen en PBI y en Nikoil. Elija el proceso responsable.',o:['Gestión Comercial','CMYL','Gestión Humana','HSEQ'],i:[
  ['Un proceso necesita un proveedor evaluado y aprobado.',1,'CMYL evalúa y selecciona a los proveedores. Quien recibe el servicio también lo evalúa.'],
  ['La operación necesita saber qué especificación pactó el cliente.',0,'Comercial recoge el requisito. Si no lo comunica completo, la operación no puede cumplirlo.'],
@@ -385,6 +385,7 @@ const PROC={
  'HSQ PBI':HSQ,'HSQ Omega / Nikoil':HSQ,
  'Exploración':[[3,6],'retraso de un proyecto, por permisos pendientes, debido a requisitos identificados tarde'],
  'Desarrollo e ingeniería':[[5,7],'producción por debajo de la meta, por paradas no planeadas, debido a un plan de mantenimiento sin cumplir']};
+PROC['Comercial Nikoil']=PROC['Comercial']; // mismo proceso, con un líder por empresa
 const AO={t:'¿A qué objetivo aporta más?',d:'El trabajo de cada proceso mueve un objetivo del SIG.',o:['1. Competencia','4. Proveedores','5. Clientes','9. Riesgos'],i:[
  ['Comercial registra la queja de un cliente y le hace seguimiento hasta resolverla.',2,'Atender la queja ayuda a cumplirle al cliente.'],['Compras vuelve a evaluar a un proveedor que falló dos veces.',1,'Así se trabaja solo con proveedores que cumplen.'],['Gestión Humana ajusta el plan de formación con lo que pidieron los líderes.',0,'La formación cierra las brechas de competencia.'],['Un líder agrega un control a una causa que no lo tenía.',3,'Esa es la gestión oportuna de los riesgos del proceso.']]};
 function miProceso(){
