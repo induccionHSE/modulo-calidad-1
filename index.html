@@ -273,7 +273,7 @@ function pintarNav(){
 }
 function ir(i){
   if(!libre(i))return;act=i;$('#nav').classList.remove('abre');$('#menu').setAttribute('aria-expanded','false');
-  const s=el('section',{class:'lec'});s.append($('#l'+i).content.cloneNode(true));main.replaceChildren(s,el('p',{class:'autor'},'Diseñado por Holman Moreno · Coordinador HSEQ PBI'));
+  const s=el('section',{class:'lec'});s.append($('#l'+i).content.cloneNode(true));main.replaceChildren(s,el('p',{class:'autor'},'Diseñado por Coordinador HSEQ PBI'));
   if(i>0&&i<10){const b=el('button',{class:'btn',id:'sig',onclick:()=>ir(i+1)},'Continuar');b.disabled=!S.hechas.includes(i);
     s.append(el('div',{class:'sig'},b,el('span',{id:'pista'},S.hechas.includes(i)?'':i===1?'Se activa al terminar el video.':'Se activa al completar la actividad.')))}
   ({0:inicio,1:video,2:procesos,3:mapa,4:miProceso,5:()=>clasificar(A3),6:redactar,7:()=>clasificar(A5),8:ordenar,9:compromisos,10:evaluacion})[i]();hilo(i);
