@@ -71,6 +71,28 @@ table{border-collapse:collapse;width:100%;font-size:16px;background:var(--papel)
 .op:hover:not(:disabled){border-color:var(--azul2);background:#EEF6FB}.op.si{background:var(--verde);border-color:var(--verde);color:#fff}.op.no{border-color:var(--rojo);color:var(--rojo);background:#FDF0EE}
 .fb{margin:10px 0 0!important;font-weight:400!important;font-size:16px}.fb b{color:var(--verde)}.fb.mal b{color:var(--rojo)}
 .mejora{border-left:0;border:2px solid var(--ocre);padding:24px;margin:26px 0}.mejora p{margin:6px 0 18px}a.btn{display:inline-block;text-decoration:none}
+/* mapa de procesos */
+.emp{display:flex;gap:10px;margin:20px 0 14px}.emp button{min-height:46px;padding:8px 24px;border:2px solid var(--azul);border-radius:8px;background:#fff;color:var(--azul);font-weight:700}.emp button[aria-pressed=true]{background:var(--azul);color:#fff}
+.extremos{background:#E6EDF4;border-radius:8px;padding:10px 16px;font-size:16px}
+.banda{margin:14px 0}.banda h4{margin:0 0 8px;font:700 16px/1.3 var(--tit);color:var(--c)}.banda div{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.pr{background:#fff;border:2px solid var(--c);border-radius:10px;padding:10px 12px;min-height:68px;text-align:left;color:var(--azul);font-weight:700;line-height:1.25}
+.pr small{display:block;margin-top:4px;font-size:13px;font-weight:700;color:#44546A}.pr:hover{background:#F3F7FA}.pr[aria-pressed=true]{background:var(--c);color:#fff}.pr[aria-pressed=true] small{color:#fff}.pr.lig{background:#FFF4E6}
+.ficha{background:#fff;border:2px solid var(--azul);border-radius:14px;padding:22px 24px;margin:18px 0 30px}.ficha h3{margin:0 0 6px;font-size:23px}.ficha .dos{display:grid;grid-template-columns:1fr 1fr;gap:10px 28px;margin-top:14px}.ficha h4{margin:0 0 6px;font:700 17px/1.3 var(--tit);color:var(--azul)}.ficha ul{margin:0;padding-left:20px}.ficha li{margin:6px 0}.ficha .nota{font-size:15px;color:var(--gris);margin:14px 0 0}
+.ruta{padding-left:24px}.ruta li{margin:8px 0}.frase{font-weight:700;color:var(--azul)}
+/* cadena de herramientas */
+.mapa{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 34px;margin:24px 0}
+.nodo{position:relative;background:#fff;border:2px solid #A9BACD;border-radius:12px;padding:12px 14px;text-align:left;min-height:84px;display:flex;flex-direction:column;justify-content:center}
+.nodo small{font-size:13px;font-weight:700;color:var(--c)}.nodo b{font:700 18px/1.25 var(--tit);color:var(--azul)}
+.nodo:hover{border-color:var(--c)}.nodo.v{border-color:var(--c)}.nodo[aria-expanded=true]{background:var(--c);border-color:var(--c)}.nodo[aria-expanded=true] *{color:#fff}
+.nodo::after{content:"";position:absolute;width:10px;height:10px;border:solid #7C90A8;border-width:3px 3px 0 0}
+.nodo.der::after{right:-24px;top:calc(50% - 6px);transform:rotate(45deg)}.nodo.izq::after{left:-24px;top:calc(50% - 6px);transform:rotate(225deg)}.nodo.aba::after{bottom:-13px;left:calc(50% - 6px);transform:rotate(135deg)}.nodo.arr::after{top:-13px;left:calc(50% - 6px);transform:rotate(-45deg)}
+.det{grid-column:1/-1;background:#fff;border:2px solid var(--c);border-radius:14px;padding:22px 24px}.det h3{font-size:22px;margin:0}.det p{margin:8px 0 0}.det .caso{background:#FFF4E6;border-radius:10px;padding:14px 16px;margin:14px 0}
+.det .pie{display:flex;gap:14px 22px;align-items:center;flex-wrap:wrap;margin-top:16px}.det .pie span{color:var(--gris);font-size:15px}
+.frentes{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+.hilo{background:#fff;border:1px solid var(--linea);border-radius:12px;padding:14px 18px;margin:0 0 26px}.hilo .pt{display:flex;gap:5px;margin-bottom:10px}.hilo .pt i{flex:1;height:7px;border-radius:4px;background:#D3DCE7}.hilo .pt .h{background:#8FB4CC}.hilo .pt .a{background:var(--nar)}
+.hilo p{margin:0;font-size:16px;max-width:none}.hilo button{background:none;border:0;padding:6px 0;color:var(--azul2);font-weight:700;text-decoration:underline;text-underline-offset:3px;font-size:15px}
+.mio{margin:6px 0 18px}.mio label{display:block;font-weight:700;margin:12px 0 6px}.mio select,.mio input{min-height:48px;border:2px solid var(--azul);border-radius:8px;padding:10px 12px;background:#fff;width:100%;max-width:520px;font:inherit}
+.objs li{padding:4px 8px;border-radius:8px}.objs .hot{background:#FFE7C6}
 .objs{display:grid;grid-template-columns:1fr 1fr;gap:6px 34px;padding-left:28px;margin:14px 0}.objs li::marker{font-weight:700;color:var(--azul2)}.objs .hot{font-weight:700;color:var(--ocre)}
 .autor{margin-top:56px;padding-top:16px;border-top:1px solid var(--linea);color:#66768A;font-size:14px}
 .fodo{display:inline-block;font:800 15px var(--tit);color:#fff;background:var(--azul);border-radius:6px;padding:4px 9px}
@@ -95,7 +117,7 @@ form{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:760px}
  .app{display:block}nav{position:sticky;top:0;height:auto;z-index:5;padding:12px 16px}nav .marca{font-size:16px;padding:0 116px 0 0}nav .marca small{display:none}.barra{margin:10px 0 0}.avance,.plazo{display:none}
  nav ol{display:none}nav.abre ol{display:block;margin-top:12px;max-height:70vh;overflow:auto}
  .movil{display:block;position:absolute;right:12px;top:7px;background:#ffffff1f;color:#fff;border:0;border-radius:8px;padding:6px 14px;min-height:36px;font-size:15px;font-weight:600}
- main{padding:26px 18px 70px}.vid,.par,.datos,form,.objs{grid-template-columns:1fr}.vid video{max-width:340px;margin:auto}.datos{gap:16px}.act{padding:18px}
+ main{padding:26px 18px 70px}.vid,.par,.datos,form,.objs,.frentes,.mapa,.ficha .dos{grid-template-columns:1fr}.banda div{grid-template-columns:1fr 1fr}.mapa{gap:18px}.nodo{min-height:60px;order:var(--o)}.nodo.der::after,.nodo.izq::after,.nodo.aba::after,.nodo.arr::after{left:calc(50% - 6px);right:auto;top:auto;bottom:-15px;transform:rotate(135deg)}.nodo.arr::after,.nodo[aria-expanded=true]::after{display:none}.vid video{max-width:340px;margin:auto}.datos{gap:16px}.act{padding:18px}
 }
 @media(max-width:700px){.apila tr:first-child{display:none}.apila tr{display:block;padding:12px 16px;border-bottom:1px solid var(--linea)}.apila tr:last-child{border:0}.apila td{display:block;border:0;padding:4px 0}.apila td+td::before{content:attr(data-t);display:block;font-size:14px;font-weight:700;color:var(--gris)}.apila td:first-child{font-size:18px}.apila td br{display:block}}
 .lec>h3{margin-top:30px;margin-bottom:6px}
@@ -122,7 +144,7 @@ form{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:760px}
 </template>
 
 <template id="l1">
-  <h2>El sistema en menos de cinco minutos</h2><p class="sub">Vea el video completo para continuar. Tiene voz y subtítulos.</p>
+  <h2>El sistema en seis minutos</h2><p class="sub">Vea el video completo para continuar. Tiene voz y subtítulos.</p>
   <div class="vid"><video id="video" controls playsinline preload="metadata" poster="assets/portada.webp" src="assets/video.mp4"></video>
   <div><h3>Fíjese en cuatro cosas</h3><ol><li>Por qué el DOFA, la matriz de riesgos y las acciones son un mismo ciclo.</li><li>Los cuatro tipos de estrategia que salen del DOFA.</li><li>La pregunta que se hace ante cualquier hallazgo.</li><li>Cuándo termina de verdad una acción.</li></ol>
   <p id="vest" class="listo" role="status"></p>
@@ -130,14 +152,46 @@ form{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:760px}
 </template>
 
 <template id="l2">
-  <h2>De la política a su proceso</h2><p class="sub">El sistema de gestión es la forma ordenada en que trabajamos para cumplir lo que prometemos.</p>
-  <p>Reúne cuatro frentes: calidad, seguridad y salud en el trabajo, ambiente y seguridad vial. Son cuatro frentes, pero los mismos procesos y las mismas herramientas.</p>
+  <h2>Su proceso en el mapa</h2><p class="sub">Ningún proceso trabaja solo: cada uno recibe algo, lo transforma y se lo entrega a otro.</p>
+  <p>El <b>mapa de procesos</b> (MP-GER-01) muestra todos los procesos de la empresa. La <b>caracterización</b> de cada uno cuenta qué recibe, qué hace, qué entrega y a quién. Toque un proceso para verlo.</p>
+  <div class="emp" id="emp" role="group" aria-label="Empresa"></div>
+  <div class="extremos"><b>Entran:</b> requisitos del cliente, contexto y expectativas de las partes interesadas</div>
+  <div id="mp"></div>
+  <div class="extremos"><b>Salen:</b> productos y servicios, clientes satisfechos y resultados del sistema</div>
+  <div class="ficha" id="ficha" aria-live="polite"></div>
+  <h3>Un despacho pasa por varios procesos</h3>
+  <p>Este es un caso inventado que lo acompañará en todo el módulo. Un cliente pide crudo con un máximo de agua pactado:</p>
+  <ol class="ruta"><li><b>Gestión Comercial</b> acuerda el requisito y programa la entrega.</li><li><b>CMYL</b> (compras, materiales y logística) consigue los materiales y servicios que se necesitan.</li><li><b>Mantenimiento</b> deja los equipos disponibles.</li><li><b>Operaciones</b> trata el crudo, analiza su calidad y lo despacha.</li><li><b>Gestión Comercial</b> mide la satisfacción y atiende las quejas.</li></ol>
+  <p>En Nikoil los nombres cambian, porque Desarrollo e Ingeniería se encarga de la producción. La lógica es la misma.</p>
+  <div class="idea"><p><b>Cada entrega entre procesos es un punto donde algo puede fallar.</b> Por eso su caracterización es el mejor lugar para empezar a buscar riesgos: revise qué pasaría si no recibe lo que necesita o si entrega algo que no cumple.</p></div>
+  <div class="act" id="act"></div>
+  <h3>Ahora, con su proceso</h3>
+  <p>Este ejercicio es opcional y solo se guarda en este navegador.</p>
+  <div class="mio"><label for="rq">Lo más importante que entrega mi proceso</label><input id="rq" maxlength="90" placeholder="Por ejemplo: equipos disponibles"><label for="ra">Quién lo recibe</label><select id="ra"></select><label for="rf">Si falla, ¿qué le pasa a ese proceso?</label><input id="rf" maxlength="110" placeholder="Por ejemplo: se detiene el despacho"></div>
+  <p class="frase" id="frase" aria-live="polite"></p>
+</template>
+
+<template id="l3">
+  <h2>Cómo conecta todo</h2><p class="sub">Las herramientas del sistema también forman una cadena: lo que entrega cada una lo usa la siguiente.</p>
+  <p>El mapa de procesos le dijo <b>quién</b> participa. Este recorrido muestra <b>cómo</b> cada proceso planea, trabaja, revisa y mejora. Siga el caso del crudo de principio a fin.</p>
+  <div class="mapa" id="mapa"></div>
+  <div id="tras" hidden>
+  <h3>¿Por qué «integrado»?</h3>
+  <p>Porque un mismo descuido golpea varios frentes a la vez. Mire lo que puede pasar si un carrotanque sale <b>sin verificación</b>:</p>
+  <div class="frentes"><div class="caja o"><h3>Calidad</h3><p>El cliente recibe un producto distinto al pactado.</p></div><div class="caja d"><h3>Seguridad y salud</h3><p>Una válvula mal cerrada expone al operador al crudo.</p></div><div class="caja f"><h3>Ambiente</h3><p>El goteo contamina el suelo y la vía.</p></div><div class="caja a"><h3>Seguridad vial</h3><p>El producto en la vía puede causar un siniestro.</p></div></div>
+  <div class="idea"><p><b>Son cuatro efectos con una misma causa.</b> Una sola verificación antes del despacho protege los cuatro frentes. Por eso trabajamos con un solo sistema y con las mismas herramientas.</p></div>
+  <div class="act" id="act"></div></div>
+</template>
+
+<template id="l4">
+  <h2>De la política a su proceso</h2><p class="sub">Lo que usted hace cada día tiene un lugar en lo que la empresa promete.</p>
   <h3>Lo que prometemos: la Política Integral HSEQ</h3>
   <p>La POL-GER-01 dice a qué nos comprometemos, en seis principios: calidad y satisfacción del cliente, seguridad y salud en el trabajo, sostenibilidad, participación de los trabajadores, competencia y cultura, y cumplimiento con mejora continua.</p>
   <h3>Cómo se mide: los objetivos del SIG</h3>
-  <p>Los objetivos vuelven medibles esos compromisos, y los indicadores de cada proceso muestran si se cumplen. PBI tiene nueve en el FOR-GER-11:</p>
-  <ol class="objs"><li>Asegurar la competencia del personal</li><li>Prevenir accidentes, enfermedades laborales y siniestros viales</li><li>Conservar el medio ambiente</li><li>Trabajar con proveedores que cumplan los requisitos</li><li>Satisfacer las necesidades de los clientes</li><li>Cumplir la legislación y los demás requisitos</li><li>Identificar y controlar los peligros y riesgos</li><li class="hot">Mejorar continuamente el desempeño de los procesos</li><li class="hot">Gestionar a tiempo los riesgos de los procesos</li></ol>
-  <div class="idea"><p><b>Este módulo aporta sobre todo a los objetivos 8 y 9.</b> Cada riesgo que controla y cada acción que cierra se refleja ahí. Si trabaja en Nikoil, consulte los objetivos de su propio FOR-GER-11.</p></div>
+  <p>Los objetivos vuelven medibles esos compromisos. PBI y Nikoil comparten los mismos nueve (FOR-GER-11), y los indicadores de cada proceso muestran si se cumplen.</p>
+  <div class="mio"><label for="mip">Elija su proceso y vea a qué objetivos aporta más</label><select id="mip"></select></div>
+  <ol class="objs" id="objs"></ol>
+  <div id="miinfo" aria-live="polite"></div>
   <h3>Cómo se trabaja: el ciclo PHVA</h3>
   <p>Piense en un viaje por carretera. En cada etapa verá también qué numerales de las normas ISO se aplican.</p>
   <div class="tabla apila"><table><tr><th>Etapa</th><th>En un viaje</th><th>En su proceso</th><th>Numerales ISO</th></tr>
@@ -146,7 +200,7 @@ form{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:760px}
   <div class="act" id="act"></div>
 </template>
 
-<template id="l3">
+<template id="l5">
   <h2>Del DOFA a las estrategias</h2><p class="sub">El DOFA mira su proceso por dentro y lo que pasa a su alrededor.</p>
   <div class="par"><div class="caja f"><h3>Fortalezas</h3><p>Por dentro, a favor. ¿Qué hace bien su proceso?</p></div><div class="caja d"><h3>Debilidades</h3><p>Por dentro, en contra. ¿Qué lo frena?</p></div><div class="caja o"><h3>Oportunidades</h3><p>Por fuera, a favor. ¿Qué puede aprovechar?</p></div><div class="caja a"><h3>Amenazas</h3><p>Por fuera, en contra. ¿Qué lo puede afectar?</p></div></div>
   <p>Se hace en el FOR-GER-06, con mínimo tres factores en cada cuadro, y se actualiza al menos una vez al año.</p>
@@ -161,7 +215,7 @@ form{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:760px}
   <div class="act" id="act"></div>
 </template>
 
-<template id="l4">
+<template id="l6">
   <h2>Un riesgo bien escrito</h2><p class="sub">Si la causa está clara, el control sale casi solo. Numeral 6.1 de las normas ISO.</p>
   <p>En la matriz (FOR-GER-05), un riesgo se redacta con tres partes: <b>posibilidad de</b> un impacto, <b>por</b> una causa inmediata, <b>debido a</b> una causa raíz.</p>
   <ol><li>Califique la probabilidad y el impacto: ese es el riesgo inherente.</li><li>Asigne al menos un control a cada causa: lo que queda es el riesgo residual.</li><li>Decida si lo acepta, lo reduce, lo evita o lo transfiere.</li><li>Si una causa no tiene control, o el control es débil, genere una acción.</li></ol>
@@ -169,7 +223,7 @@ form{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:760px}
   <div class="act" id="act"></div>
 </template>
 
-<template id="l5">
+<template id="l7">
   <h2>¿Ya se incumplió el requisito?</h2><p class="sub">Con esa sola pregunta sabrá qué hacer con casi cualquier hallazgo. Numeral 10.2 de las normas ISO.</p>
   <div class="tabla"><table><tr><th>Respuesta</th><th>Es</th><th>Qué se hace</th></tr><tr><td>No, pero podría pasar</td><td><b>Riesgo</b></td><td>Se controla en la matriz de riesgos</td></tr><tr><td>No, pero va a pasar si nadie actúa</td><td><b>No conformidad potencial</b></td><td>Acción preventiva</td></tr><tr><td>Sí, ya se incumplió</td><td><b>No conformidad</b></td><td>Acción correctiva</td></tr><tr><td>No incumple nada, pero se puede hacer mejor</td><td><b>Oportunidad de mejora</b></td><td>Acción de mejora</td></tr></table></div>
   <p>Los hallazgos no salen solo de las auditorías. También vienen de inspecciones, incidentes, quejas de clientes, indicadores y del mismo DOFA.</p>
@@ -177,7 +231,7 @@ form{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:760px}
   <div class="act" id="act"></div>
 </template>
 
-<template id="l6">
+<template id="l8">
   <h2>De la corrección a la eficacia</h2><p class="sub">Sigamos el caso del crudo que llegó al cliente con más agua de la pactada. Es un ejemplo inventado.</p>
   <h3>Corregir y valorar</h3><p>Lo primero es la corrección: separar ese producto y reponerlo. Luego se valora el nivel RAM, que indica qué tan grave podría ser y fija el plazo máximo para cerrar.</p>
   <div class="plazos"><div>Muy alto<i style="background:#B3261E;width:14%">5 días</i></div><div>Alto<i style="background:#B44A12;width:22%">15 días</i></div><div>Medio<i style="background:#8A5A00;width:38%">30 días</i></div><div>Bajo<i style="background:#1F7A4D;width:68%">60 días</i></div><div>Ninguno<i style="background:#4A5A70;width:100%">90 días</i></div></div>
@@ -188,7 +242,7 @@ form{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:760px}
   <div class="act" id="act"></div>
 </template>
 
-<template id="l7">
+<template id="l9">
   <h2>Una sola app, desde el 1 de enero</h2><p class="sub">El sistema de acciones para la mejora se maneja ahora en una aplicación.</p>
   <p>Atrás queda el seguimiento en un Excel aislado en cada proceso. Con la app:</p>
   <ul><li>La información de todas las acciones está en un solo lugar.</li><li>El líder recibe un correo apenas se registra una acción de su proceso.</li><li>Cada lunes llegan las alertas de tareas y análisis pendientes.</li><li>El tablero muestra el avance de cada proceso.</li></ul>
@@ -198,14 +252,14 @@ form{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:760px}
   <div id="mejora"></div>
 </template>
 
-<template id="l8"><h2>Evaluación</h2><div id="ev"></div></template>
+<template id="l10"><h2>Evaluación</h2><div id="ev"></div></template>
 
 <script>
-const LEC=['Inicio','Video','De la política a su proceso','Del DOFA a las estrategias','Un riesgo bien escrito','La pregunta clave','De la corrección a la eficacia','La app y los compromisos','Evaluación y certificado'];
+const LEC=['Inicio','Video','Su proceso en el mapa','Cómo conecta todo','De la política a su proceso','Del DOFA a las estrategias','Un riesgo bien escrito','La pregunta clave','De la corrección a la eficacia','La app y los compromisos','Evaluación y certificado'];
 const $=(s,r=document)=>r.querySelector(s), main=$('#main');
 const el=(t,a={},...h)=>{const e=document.createElement(t);for(const k in a)k==='class'?e.className=a[k]:k.startsWith('on')?e[k]=a[k]:e.setAttribute(k,a[k]);e.append(...h);return e};
 // avance: solo en este navegador; si el almacenamiento está bloqueado, funciona igual pero no se conserva
-const LL='calidad-m1';let S={hechas:[],video:0,datos:{}};
+const LL='calidad-m1-v4';let S={hechas:[],video:0,datos:{}};
 try{S=Object.assign(S,JSON.parse(localStorage.getItem(LL)||'{}'))}catch(e){}
 const guardar=()=>{try{localStorage.setItem(LL,JSON.stringify(S))}catch(e){}};
 let act=0, info=null;
@@ -220,14 +274,14 @@ function pintarNav(){
 function ir(i){
   if(!libre(i))return;act=i;$('#nav').classList.remove('abre');$('#menu').setAttribute('aria-expanded','false');
   const s=el('section',{class:'lec'});s.append($('#l'+i).content.cloneNode(true));main.replaceChildren(s,el('p',{class:'autor'},'Diseñado por Holman Moreno · Coordinador HSEQ PBI'));
-  if(i>0&&i<8){const b=el('button',{class:'btn',id:'sig',onclick:()=>ir(i+1)},'Continuar');b.disabled=!S.hechas.includes(i);
+  if(i>0&&i<10){const b=el('button',{class:'btn',id:'sig',onclick:()=>ir(i+1)},'Continuar');b.disabled=!S.hechas.includes(i);
     s.append(el('div',{class:'sig'},b,el('span',{id:'pista'},S.hechas.includes(i)?'':i===1?'Se activa al terminar el video.':'Se activa al completar la actividad.')))}
-  ({0:inicio,1:video,2:()=>clasificar(A2),3:()=>clasificar(A3),4:redactar,5:()=>clasificar(A5),6:ordenar,7:compromisos,8:evaluacion})[i]();
+  ({0:inicio,1:video,2:procesos,3:mapa,4:miProceso,5:()=>clasificar(A3),6:redactar,7:()=>clasificar(A5),8:ordenar,9:compromisos,10:evaluacion})[i]();hilo(i);
   pintarNav();pintarInfo();scrollTo(0,0);main.focus({preventScroll:true});try{history.replaceState(null,'',location.search+'#'+i)}catch(e){}
 }
 function completar(i){if(!S.hechas.includes(i)){S.hechas.push(i);guardar()}pintarNav();const b=$('#sig');if(b){b.disabled=false;$('#pista').textContent=''}}
 
-function inicio(){const b=$('[data-sig]');if(S.hechas.length>1)b.textContent='Continuar donde iba';b.onclick=()=>{completar(0);let k=1;while(k<8&&S.hechas.includes(k))k++;ir(k)}}
+function inicio(){const b=$('[data-sig]');if(S.hechas.length>1)b.textContent='Continuar donde iba';b.onclick=()=>{completar(0);let k=1;while(k<10&&S.hechas.includes(k))k++;ir(k)}}
 function video(){
   const v=$('#video'),est=$('#vest');let max=S.video||0;
   if(S.hechas.includes(1))est.textContent='Video completo.';
@@ -239,8 +293,110 @@ function video(){
 }
 
 /* ---------- actividad: clasificar ---------- */
-const A2={t:'¿En qué etapa está?',d:'Ubique cada situación en el ciclo.',o:['Planear','Hacer','Verificar','Actuar'],i:[
- ['Usted actualiza la matriz de riesgos de su proceso.',0,'Anticipar lo que puede salir mal es planear.'],['El equipo ejecuta el trabajo aplicando el procedimiento y sus controles.',1,'Trabajar según lo planeado es hacer.'],['En la reunión mensual comparan el indicador con la meta.',2,'Comparar el resultado con lo planeado es verificar.'],['Cambian un formato porque la causa de un error era que nadie sabía llenarlo.',3,'Eliminar la causa de un problema es actuar.']]};
+/* ---------- mapa de procesos (MP-GER-01) y resumen de las caracterizaciones ---------- */
+const TP={E:['Estratégicos','#0B3560'],O:['Operativos','#B85F00'],S:['De soporte','#00698F']};
+const GG='Gestión Gerencial',GC='Gestión Comercial',OP='Operaciones',MT='Mantenimiento',CM='CMYL',IT='IT',HS='HSEQ',GH='Gestión Humana',AL='Asuntos Legales',EX='Exploración',DI='Desarrollo e Ingeniería',CL='Clientes',EE='Entes externos',TT='Todos los procesos';
+const MP={PBI:{E:[GG,GC],O:[OP,MT],S:[CM,IT,HS,GH,AL]},Nikoil:{E:[GG,HS],O:[EX,DI,GC],S:[GH,CM,IT,AL]}};
+// objetivo, recibe [de, qué], entrega [a, qué]
+const CAR={
+ [GG]:['Fija el rumbo, asigna los recursos y evalúa si el sistema es eficaz.',[[TT,'indicadores, resultados de auditorías y estado de las acciones'],[CL,'necesidades y nivel de satisfacción']],[[TT,'políticas, objetivos, recursos y planes de mejora']]],
+ [GC]:['Identifica negocios y satisface las necesidades de los clientes.',[[CL,'requisitos, quejas y reclamos'],[OP,'informes de producción, análisis del producto e inventarios'],[CM,'cotizaciones y órdenes de compra'],[HS,'requisitos de seguridad para los despachos'],[GG,'aprobaciones y presupuesto']],[[OP,'programación de entregas'],[CM,'contratos que soportan las compras'],[CL,'medición de su satisfacción y solución a sus quejas'],[GG,'informes e indicadores']]],
+ [OP]:['Opera con eficiencia para obtener productos y servicios que cumplan.',[[GC,'contratos, programación de despachos y especificaciones'],[CM,'materiales y órdenes de compra o servicio'],[GH,'personal capacitado y con experiencia'],[HS,'permisos de trabajo, programas y análisis de seguridad'],[MT,'requisitos de mantenimiento para la operación'],[IT,'comunicaciones, equipos y soporte'],[GG,'aprobaciones para operar']],[[GC,'despachos de producto conforme y tiquetes de servicio'],[CM,'requisiciones, remisiones y evaluación de proveedores'],[MT,'informes diarios y condición de los equipos'],[HS,'riesgos del proceso y registros de permisos de trabajo'],[GG,'informes de producción e indicadores']]],
+ [MT]:['Asegura equipos disponibles y cuida la vida útil de los activos.',[[OP,'reportes de falla y datos de los equipos'],[CM,'materiales y repuestos']],[[OP,'equipos intervenidos, con su hoja de vida al día'],[GG,'resultados de los indicadores']]],
+ [CM]:['Compras, materiales y logística: consigue lo que los demás procesos necesitan.',[[TT,'requisiciones con especificaciones técnicas']],[[TT,'bienes, servicios, proveedores aprobados y sus evaluaciones']]],
+ [IT]:['Brinda los recursos tecnológicos y asegura que estén disponibles.',[[TT,'requerimientos, solicitudes de equipos y necesidades de formación']],[[TT,'soporte, equipos, licencias y copias de respaldo']]],
+ [HS]:['Establece, implementa y mejora el sistema para que apoye a cada proceso.',[[TT,'necesidades de documentos, hallazgos y oportunidades de mejora'],[EE,'requisitos legales y licencias ambientales']],[[TT,'documentos controlados, matrices de peligros y de requisitos legales, programas y auditorías']]],
+ [GH]:['Vincula y desarrolla a las personas según las competencias de cada cargo.',[[TT,'necesidades de personal y de formación, y novedades de nómina']],[[TT,'personal vinculado, capacitaciones y evaluaciones de desempeño']]],
+ [AL]:['Vela por la seguridad jurídica y asesora a las áreas.',[[TT,'solicitudes de contratos y de conceptos'],[EE,'actos administrativos y requisitos legales']],[[TT,'contratos, conceptos jurídicos y avisos sobre requisitos legales']]],
+ [EX]:['Evalúa prospectos para aumentar las reservas y la producción.',[[GC,'contratos comerciales'],[CM,'empresas de servicios disponibles'],[HS,'programas ambientales y de seguridad']],[[DI,'planes de perforación y propuestas de trabajo en pozos'],[GG,'reportes de reservas y evaluación de prospectos']]],
+ [DI]:['Planea, ejecuta y controla el desarrollo de las reservas de hidrocarburos.',[[EX,'planes de perforación'],[CM,'bienes y servicios contratados'],[GH,'personal para la operación'],[EE,'requerimientos y licencias']],[[GC,'reportes y pronósticos de producción'],[EE,'informes en las fechas exigidas'],[GG,'indicadores, costos y gastos']]]};
+const enNik=x=>x===OP?DI:x; // en Nikoil la producción está en Desarrollo e Ingeniería
+const DEL={'Comercial':GC,'Compras y logística':CM,'Ambiental':HS,'HSQ PBI':HS,'HSQ Omega / Nikoil':HS,'Desarrollo e ingeniería':DI,'Exploración':EX,'Gestión Gerencial':GG,'Asuntos Legales':AL,'Operaciones':OP,'Mantenimiento':MT,'IT':IT,'Gestión Humana':GH};
+const AP={t:'¿Quién le entrega a quién?',d:'Estas entregas existen en PBI y en Nikoil. Elija el proceso responsable.',o:['Gestión Comercial','CMYL','Gestión Humana','HSEQ'],i:[
+ ['Un proceso necesita un proveedor evaluado y aprobado.',1,'CMYL evalúa y selecciona a los proveedores. Quien recibe el servicio también lo evalúa.'],
+ ['La operación necesita saber qué especificación pactó el cliente.',0,'Comercial recoge el requisito. Si no lo comunica completo, la operación no puede cumplirlo.'],
+ ['Un líder necesita a una persona con la competencia que pide el cargo.',2,'Gestión Humana selecciona, pero parte del perfil que define el proceso.'],
+ ['Un líder necesita la versión vigente de un formato.',3,'HSEQ administra la documentación del sistema.']]};
+function procesos(){
+  const q=new URLSearchParams(location.search).get('proceso'),mio=S.datos.proceso||q,m=DEL[mio];let em=S.emp||(/Nikoil|Exploración|Desarrollo/.test(mio||'')?'Nikoil':'PBI'),sel=S.pr||m||GC;
+  const tr=x=>em==='Nikoil'?enNik(x):x,hay=x=>Object.values(MP[em]).flat().includes(x);
+  const pinta=()=>{if(!hay(sel))sel=tr(sel);if(!hay(sel))sel=GC;S.emp=em;S.pr=sel;guardar();
+    const c=CAR[sel],pares=l=>l.map(([a,b])=>[tr(a),b]).filter(([a])=>a===TT||a===CL||a===EE||hay(a)),R=pares(c[1]),E=pares(c[2]),da=x=>R.some(y=>y[0]===x||y[0]===TT),re=x=>E.some(y=>y[0]===x||y[0]===TT);
+    $('#emp').replaceChildren(...['PBI','Nikoil'].map(x=>el('button',{type:'button','aria-pressed':String(x===em),onclick:()=>{em=x;pinta();[...$('#emp').children].find(b=>b.textContent===x).focus()}},x)));
+    $('#mp').replaceChildren(...Object.entries(MP[em]).map(([t,L])=>el('div',{class:'banda',style:'--c:'+TP[t][1]},el('h4',{},TP[t][0]),el('div',{},...L.map(x=>{const yo=x===sel,g=da(x)&&re(x)?'Le entrega y recibe':da(x)?'Le entrega':re(x)?'Recibe':'';
+      return el('button',{type:'button',class:'pr'+(!yo&&g?' lig':''),'aria-pressed':String(yo),onclick:()=>{sel=x;pinta();[...document.querySelectorAll('.pr')].find(b=>b.dataset.p===x).focus({preventScroll:true});if(innerWidth<=860)scrollTo({top:scrollY+$('#ficha').getBoundingClientRect().top-90,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})},'data-p':x},x,yo?el('small',{},'Está viendo este'):g?el('small',{},g):'')})))));
+    const li=(l)=>el('ul',{},...l.map(([a,b])=>el('li',{},el('b',{},a+': '),b+'.')));
+    $('#ficha').replaceChildren(el('h3',{},sel),el('p',{},c[0]),el('div',{class:'dos'},el('div',{},el('h4',{},'Qué recibe y de quién'),li(R)),el('div',{},el('h4',{},'Qué entrega y a quién'),li(E))),el('p',{class:'nota'},'Es un resumen para aprender. El documento que manda es la caracterización vigente, que se abre desde el MP-GER-01 al tocar cada proceso.'));
+    const ra=$('#ra'),v=ra.value||(S.red||{}).a;ra.replaceChildren(el('option',{value:''},'Seleccione'),el('option',{},'el cliente externo'),...Object.values(MP[em]).flat().map(x=>el('option',{},x)));if([...ra.options].some(o=>o.value===v||o.text===v))ra.value=v};
+  pinta();const d=S.red||{};$('#rq').value=d.q||'';$('#rf').value=d.f||'';
+  const fr=()=>{const q=$('#rq').value.trim().replace(/\.$/,''),a=$('#ra').value,f=$('#rf').value.trim().replace(/\.$/,'');S.red={q,a,f};guardar();$('#frase').textContent=q&&a&&f?`Quien recibe es ${a}. Si no entregamos «${q}» como se necesita: ${f}. Ahí tiene un riesgo para revisar en su matriz.`:''};
+  for(const k of ['#rq','#ra','#rf'])$(k).addEventListener('input',fr);fr();clasificar(AP);
+}
+
+/* ---------- cadena de herramientas: un solo caso de punta a punta ---------- */
+const PH={P:['Planear','#007AAF'],H:['Hacer','#1F7A4D'],V:['Verificar','#B85F00'],A:['Actuar','#B3261E']};
+// nombre, etapa, pregunta, el caso, lo que entrega, numeral ISO, dónde está
+const NODOS=[
+ ['Política','P','¿A qué nos comprometemos?','Prometemos entregarle al cliente un producto que cumple lo pactado.','los compromisos que los objetivos vuelven medibles','5.2','POL-GER-01'],
+ ['Objetivos','P','¿Cómo sabemos si cumplimos?','El objetivo 5 pide satisfacer las necesidades de los clientes.','metas e indicadores para cada proceso','6.2','FOR-GER-11'],
+ ['DOFA','P','¿Qué nos ayuda y qué nos frena?','Operaciones reconoce una debilidad: no siempre se toma muestra antes de despachar. Y una amenaza: el crudo que llega varía mucho.','las debilidades y amenazas que se convierten en riesgos','4.1 y 4.2','FOR-GER-06'],
+ ['Riesgos','P','¿Qué podría salir mal?','Posibilidad de reclamo del cliente, por crudo con más agua de la pactada, debido a despachos sin liberar.','los controles que la operación debe aplicar','6.1','FOR-GER-05'],
+ ['Operación','H','¿Cómo lo hacemos bien?','Un día de afán, un carrotanque sale sin muestra. El control estaba escrito, pero no se aplicó.','resultados y registros que se pueden medir','8','los procedimientos del proceso'],
+ ['Seguimiento','V','¿Estamos cumpliendo?','El cliente reclama: el producto trae más agua de la pactada. El requisito ya se incumplió, así que es una no conformidad.','los hallazgos que necesitan una acción','9.1, 9.2 y 9.3','indicadores, quejas y auditorías'],
+ ['Acciones','A','¿Cómo evitamos que se repita?','Se repone el producto, se busca la causa y se crea un control: sin muestra aprobada, no hay despacho.','un control nuevo, con responsable y evidencia','10.2','la app de acciones para la mejora'],
+ ['Mejora','A','¿Funcionó y qué aprendimos?','A los 60 días no hay más reclamos. El control entra a la matriz de riesgos y mejora el resultado del objetivo 5.','un DOFA y una matriz más fuertes para el siguiente ciclo','10.3','la matriz de riesgos y el DOFA']];
+const AM={t:'¿Qué conexión se rompió?',d:'Cuando el sistema falla, muchas veces es porque una herramienta no le entregó a la siguiente.',o:['Del DOFA a los riesgos','De los riesgos a la operación','Del seguimiento a las acciones','De las acciones a los riesgos'],i:[
+ ['El DOFA dice que hay proveedores poco confiables. En la matriz de riesgos no aparece nada sobre proveedores.',0,'La amenaza se identificó, pero nunca se volvió un riesgo con control.'],
+ ['La matriz dice que se toma muestra en cada despacho. En la planta, nadie conoce ese control.',1,'Un control que solo existe en el papel no protege a nadie.'],
+ ['La satisfacción del cliente baja tres meses seguidos. El informe se archiva cada mes.',2,'Medir sin actuar no mejora nada: esa tendencia pedía una acción.'],
+ ['Una acción fue eficaz en una planta, pero el control no llegó a la matriz. En la otra planta se repite el problema.',3,'Lo aprendido debe regresar a la matriz para que sirva en todas partes.']]};
+function mapa(){
+  const g=$('#mapa'),vistos=new Set(S.hechas.includes(3)?NODOS.keys():(S.mapa||[])),ord=[0,1,2,3,7,6,5,4],dir=['der','der','der','aba','izq','izq','izq','arr'],bs=[];
+  const det=el('div',{class:'det',tabindex:'-1'});
+  const abrir=(i,foco)=>{vistos.add(i);S.mapa=[...vistos];guardar();const n=NODOS[i],c=PH[n[1]][1];
+    bs.forEach((b,k)=>{b.setAttribute('aria-expanded',k===i);b.classList.toggle('v',vistos.has(k))});
+    det.style.setProperty('--c',c);det.style.order=innerWidth<=860?i*2+1:99;
+    const sg=el('button',{class:'btn',onclick:()=>i<7?abrir(i+1,1):$('#tras').scrollIntoView()},i<7?'Seguir a '+NODOS[i+1][0]:'Ver por qué es integrado');
+    det.replaceChildren(el('h3',{},n[2]),el('p',{class:'caso'},el('b',{},'En el caso: '),n[3]),el('p',{},el('b',{},i<7?`Le entrega a ${NODOS[i+1][0]}: `:'Vuelve a empezar con: '),n[4]+'.'),el('div',{class:'pie'},sg,el('span',{},`Dónde está: ${n[6]}. Normas ISO, numeral ${n[5]}.`)));
+    if(vistos.size===8&&$('#tras').hidden){$('#tras').hidden=false;clasificar(AM)}
+    if(foco){det.focus({preventScroll:true});const y=(innerWidth<=860?bs[i]:g).getBoundingClientRect();if(innerWidth<=860||y.top<0)scrollTo({top:scrollY+y.top-90})}};
+  NODOS.forEach((n,i)=>{bs[i]=el('button',{class:'nodo '+dir[i],'aria-expanded':'false',style:`--c:${PH[n[1]][1]};--o:${i*2}`,onclick:()=>abrir(i)},el('small',{},`${i+1}. ${PH[n[1]][0]}`),el('b',{},n[0]))});
+  g.append(...ord.map(i=>bs[i]),det);abrir(0);
+}
+/* el caso acompaña cada lección */
+const HILO={4:1,5:2,6:3,7:5,8:6,9:7};
+function hilo(i){const k=HILO[i];if(k===undefined)return;const n=NODOS[k];
+  $('.lec>.sub').after(el('div',{class:'hilo'},el('div',{class:'pt','aria-hidden':'true'},...NODOS.map((_,j)=>el('i',{class:j===k?'a':j<k?'h':''}))),el('p',{},el('b',{},`Va en ${n[0]}, eslabón ${k+1} de 8. `),n[3]),el('button',{onclick:()=>ir(3)},'Ver la cadena completa')))}
+
+/* ---------- mi proceso y los objetivos ---------- */
+const OBJ=['Asegurar la competencia del personal','Prevenir accidentes, enfermedades laborales y siniestros viales','Conservar el medio ambiente','Trabajar con proveedores que cumplan los requisitos','Satisfacer las necesidades de los clientes','Cumplir la legislación y los demás requisitos','Identificar y controlar los peligros y riesgos','Mejorar continuamente el desempeño de los procesos','Gestionar a tiempo los riesgos de los procesos'];
+const HSQ=[[2,7,8],'hallazgos repetidos, por acciones que se cierran sin eliminar la causa, debido a análisis superficiales'];
+// objetivos a los que más aporta (además del 8 y el 9) y un riesgo de ejemplo
+const PROC={
+ 'Operaciones':[[5,7],'reclamo del cliente, por producto fuera de lo pactado, debido a despachos sin liberar'],
+ 'Mantenimiento':[[2,5],'parada de la operación, por falla de un equipo crítico, debido a preventivos sin seguimiento'],
+ 'Comercial':[[5,6],'pérdida de un cliente, por compromisos incumplidos, debido a requisitos que no se comunicaron a la operación'],
+ 'Ambiental':[[3,6],'sanción de la autoridad, por una obligación ambiental vencida, debido a falta de seguimiento de fechas'],
+ 'Compras y logística':[[4,5],'retraso en la operación, por un proveedor que incumple, debido a una selección sin evaluación previa'],
+ 'IT':[[6],'pérdida de información, por falla de un equipo, debido a copias de respaldo sin verificar'],
+ 'Gestión Humana':[[1,2],'errores en el trabajo, por personal sin la competencia requerida, debido a perfiles de cargo desactualizados'],
+ 'Gestión Gerencial':[[1,5],'metas sin cumplir, por decisiones tardías, debido a indicadores que no se revisan a tiempo'],
+ 'Asuntos Legales':[[4,6],'sanción o demanda, por una obligación incumplida, debido a requisitos que no se comunicaron al proceso responsable'],
+ 'HSQ PBI':HSQ,'HSQ Omega / Nikoil':HSQ,
+ 'Exploración':[[3,6],'retraso de un proyecto, por permisos pendientes, debido a requisitos identificados tarde'],
+ 'Desarrollo e ingeniería':[[5,7],'producción por debajo de la meta, por paradas no planeadas, debido a un plan de mantenimiento sin cumplir']};
+const AO={t:'¿A qué objetivo aporta más?',d:'El trabajo de cada proceso mueve un objetivo del SIG.',o:['1. Competencia','4. Proveedores','5. Clientes','9. Riesgos'],i:[
+ ['Comercial registra la queja de un cliente y le hace seguimiento hasta resolverla.',2,'Atender la queja ayuda a cumplirle al cliente.'],['Compras vuelve a evaluar a un proveedor que falló dos veces.',1,'Así se trabaja solo con proveedores que cumplen.'],['Gestión Humana ajusta el plan de formación con lo que pidieron los líderes.',0,'La formación cierra las brechas de competencia.'],['Un líder agrega un control a una causa que no lo tenía.',3,'Esa es la gestión oportuna de los riesgos del proceso.']]};
+function miProceso(){
+  const q=new URLSearchParams(location.search).get('proceso'),L=info?info.procesos:Object.keys(PROC),m=$('#mip');
+  m.append(el('option',{value:''},'Seleccione'),...L.map(x=>el('option',{value:x},x)));const v=S.datos.proceso||q;if(L.includes(v))m.value=v;
+  const pinta=()=>{const x=PROC[m.value],o=[8,9,...(x?x[0]:[])];$('#objs').replaceChildren(...OBJ.map((t,i)=>{const e=el('li',{},t);if(o.includes(i+1))e.className='hot';return e}));
+    if(m.value){S.datos.proceso=m.value;guardar()}
+    $('#miinfo').replaceChildren(el('div',{class:'idea'},el('p',{},el('b',{},'Los objetivos 8 y 9 son de todos los procesos. '),'Cada riesgo que se controla y cada acción que se cierra se reflejan ahí.'),x?el('p',{style:'margin-top:10px'},el('b',{},'Un riesgo de ejemplo para su proceso. '),`Posibilidad de ${x[1]}. Los riesgos reales están en su FOR-GER-05.`):''))};
+  m.onchange=pinta;pinta();clasificar(AO);
+}
+
+/* ---------- actividad: clasificar ---------- */
 const TE=['FO: aprovechar','DO: superar','FA: defender','DA: proteger'];
 const A3={t:'Clasifique factores y estrategias',d:'Son de un proceso de Compras. Primero piense: ¿depende del proceso o viene de afuera?',o:['Fortaleza','Debilidad','Oportunidad','Amenaza'],i:[
  ['El equipo negocia bien y conoce el mercado.',0,'Es del proceso y juega a favor.'],['No hay un respaldo cuando la única compradora sale a vacaciones.',1,'Depende del proceso y lo frena.'],['Llegó a la región un proveedor nuevo con mejores tiempos de entrega.',2,'Viene de afuera y se puede aprovechar.'],['El dólar sube y encarece los repuestos importados.',3,'Viene de afuera y puede afectar al proceso.'],
@@ -248,7 +404,7 @@ const A3={t:'Clasifique factores y estrategias',d:'Son de un proceso de Compras.
 const A5={t:'¿Qué es cada hallazgo?',d:'Hágase la pregunta clave en cada caso.',o:['Riesgo','NC potencial','No conformidad','Oportunidad de mejora'],i:[
  ['Un carrotanque de crudo llegó al cliente con más agua de la pactada.',2,'El producto debía cumplir lo pactado y no cumplió. En ISO 9001 es, además, una salida no conforme (8.7).'],['Un proveedor crítico podría fallar en una entrega futura. Hoy cumple y hay otro proveedor de respaldo.',0,'Es algo que podría pasar y ya tiene un control: se gestiona en la matriz.'],['La licencia de un equipo vence en 20 días y nadie ha empezado la renovación.',1,'Hoy está vigente, pero se va a incumplir si nadie actúa.'],['Un formato cumple su función, pero digitalizarlo ahorraría dos horas a la semana.',3,'No incumple nada; se puede hacer mejor.'],['En la auditoría falta el registro de una capacitación obligatoria.',2,'El requisito pedía el registro y no está.']]};
 function clasificar(A){
-  const c=$('#act');c.append(el('h3',{},A.t),el('p',{},A.d));let ok=0;const ya=S.hechas.includes(act);
+  const c=$('#act');if(c.firstChild)return;c.append(el('h3',{},A.t),el('p',{},A.d));let ok=0;const ya=S.hechas.includes(act);
   A.i.forEach(([txt,bien,por,otras,corte])=>{if(corte)c.append(el('div',{class:'it corte'},el('h3',{},corte)));const fb=el('p',{class:'fb',role:'status'}),ops=el('div',{class:'ops',role:'group','aria-label':txt});
     const acierta=b=>{b.classList.add('si');[...ops.children].forEach(x=>{x.disabled=true;x.classList.remove('no')});fb.className='fb';fb.replaceChildren(el('b',{},'Correcto. '),por)};
     (otras||A.o).forEach((o,k)=>{const b=el('button',{class:'op',onclick:()=>{if(k===bien){acierta(b);if(++ok===A.i.length){fin(c);completar(act)}}else{b.classList.add('no');b.disabled=true;fb.className='fb mal';fb.replaceChildren(el('b',{},'No es esa. '),'Lea otra vez el caso e intente de nuevo.')}}},o);ops.append(b);if(ya&&k===bien)setTimeout(()=>acierta(b))});
@@ -266,7 +422,7 @@ function redactar(){
   const pinta=()=>{fr.replaceChildren('Posibilidad de ',el('u',{},r[0]||'…'),', por ',el('u',{},r[1]||'…'),', debido a ',el('u',{},r[2]||'…'),'.')};pinta();c.append(fr);
   P.forEach(([t,os,bien,si,no],i)=>{const fb=el('p',{class:'fb',role:'status'}),ops=el('div',{class:'ops',role:'group','aria-label':t});
     const ac=b=>{r[i]=os[bien];pinta();b.classList.add('si');[...ops.children].forEach(x=>{x.disabled=true;x.classList.remove('no')});fb.className='fb';fb.replaceChildren(el('b',{},'Correcto. '),si)};
-    os.forEach((o,k)=>{const b=el('button',{class:'op',onclick:()=>{if(k===bien){ac(b);if(r.filter(Boolean).length===3){fin(c);completar(4)}}else{b.classList.add('no');b.disabled=true;fb.className='fb mal';fb.replaceChildren(el('b',{},'No es esa. '),no)}}},o);ops.append(b);if(S.hechas.includes(4)&&k===bien)setTimeout(()=>ac(b))});
+    os.forEach((o,k)=>{const b=el('button',{class:'op',onclick:()=>{if(k===bien){ac(b);if(r.filter(Boolean).length===3){fin(c);completar(6)}}else{b.classList.add('no');b.disabled=true;fb.className='fb mal';fb.replaceChildren(el('b',{},'No es esa. '),no)}}},o);ops.append(b);if(S.hechas.includes(6)&&k===bien)setTimeout(()=>ac(b))});
     c.append(el('div',{class:'it'},el('p',{},t),ops,fb))});
 }
 /* ---------- actividad: ordenar ---------- */
@@ -276,8 +432,8 @@ function ordenar(){
   let k=0;const fb=el('p',{class:'fb',role:'status'}),ul=el('ul',{class:'pasos'});
   const enOrden=()=>ul.append(...[...ul.children].sort((a,b)=>a.textContent.localeCompare(b.textContent)));
   const pon=(b,i)=>{b.classList.remove('no');b.classList.add('si');b.disabled=true;b.textContent=`${i+1}. ${O[i]}`};
-  M.forEach(i=>{const b=el('button',{class:'op',onclick:()=>{if(i===k){pon(b,i);k++;fb.replaceChildren();ul.querySelectorAll('.no').forEach(x=>x.classList.remove('no'));if(k===5){enOrden();fin(c);completar(6)}}else{b.classList.add('no');fb.className='fb mal';fb.replaceChildren(el('b',{},'Todavía no. '),'Falta un paso antes de ese.')}}},O[i]);if(S.hechas.includes(6))pon(b,i);ul.append(el('li',{},b))});
-  if(S.hechas.includes(6))enOrden();
+  M.forEach(i=>{const b=el('button',{class:'op',onclick:()=>{if(i===k){pon(b,i);k++;fb.replaceChildren();ul.querySelectorAll('.no').forEach(x=>x.classList.remove('no'));if(k===5){enOrden();fin(c);completar(8)}}else{b.classList.add('no');fb.className='fb mal';fb.replaceChildren(el('b',{},'Todavía no. '),'Falta un paso antes de ese.')}}},O[i]);if(S.hechas.includes(8))pon(b,i);ul.append(el('li',{},b))});
+  if(S.hechas.includes(8))enOrden();
   c.append(ul,fb);
 }
 // el enlace de la app llega del servidor al aprobar; no se escribe en esta página porque el repositorio es público
@@ -285,13 +441,13 @@ const tarjetaMejora=u=>el('div',{class:'caja mejora'},el('h3',{},'Conozca la apl
 function compromisos(){
   $('#mejora').append(S.mejora?tarjetaMejora(S.mejora):el('p',{},'Al aprobar la evaluación verá aquí el botón para explorar la aplicación.'));
   const c=$('#act');c.append(el('h3',{},'Me comprometo a'));const C=['Registrar todo hallazgo en la app, con su fuente.','Registrar el análisis de causa en 8 días, o en 2 si el RAM es muy alto.','Armar el plan por tareas, sin pasar la fecha límite.','Cerrar con evidencias, dentro del plazo que da el RAM.','Leer las alertas de los lunes y actuar esa misma semana.'];
-  C.forEach(t=>{const i=el('input',{type:'checkbox',onchange:()=>{if([...c.querySelectorAll('input')].every(x=>x.checked))completar(7)}});i.checked=S.hechas.includes(7);c.append(el('label',{class:'comp'},i,el('span',{},t)))});
+  C.forEach(t=>{const i=el('input',{type:'checkbox',onchange:()=>{if([...c.querySelectorAll('input')].every(x=>x.checked))completar(9)}});i.checked=S.hechas.includes(9);c.append(el('label',{class:'comp'},i,el('span',{},t)))});
 }
 
 /* ---------- evaluación ---------- */
 async function api(cuerpo){
   const r=await fetch(URL_APP,cuerpo?{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(cuerpo)}:{});return r.json()}
-async function cargarInfo(){if(!URL_APP)return;try{const r=await api();if(r.ok){info=r;pintarInfo();if(act===8&&!$('.preg')&&!$('.res'))evaluacion()}}catch(e){}}
+async function cargarInfo(){if(!URL_APP)return;try{const r=await api();if(r.ok){info=r;pintarInfo();if(act===10&&!$('.preg')&&!$('.res'))evaluacion()}}catch(e){}}
 function pintarInfo(){if(!info)return;$('#plazo').textContent=info.limiteTexto+(info.vencido?' (vencido)':'');document.querySelectorAll('.min').forEach(x=>x.textContent=info.minimo)}
 const cam=(id,t,campo,ay,cl)=>el('div',{class:'cam '+(cl||'')},el('label',{for:id},t),campo,...(ay?[el('small',{},ay)]:[]));
 const sel=(id,os,v)=>{const s=el('select',{id,required:''},el('option',{value:''},'Seleccione'),...os.map(o=>el('option',{value:o},o)));if(os.includes(v))s.value=v;return s};
@@ -306,7 +462,7 @@ function evaluacion(){
   const f=el('form',{onsubmit:async e=>{e.preventDefault();err.hidden=true;
       const d={};for(const k of ['nombre','documento','correo','empresa','proceso','rol'])d[k]=$('#'+k).value.trim();S.datos=d;guardar();
       ocupado(b,'Preparando preguntas…');
-      try{const r=await api({accion:'examen',datos:{...d,acepta:ac.checked}});if(r.ok)return examen(r);err.textContent=r.error;err.hidden=false;if(r.aprobado)completar(8)}
+      try{const r=await api({accion:'examen',datos:{...d,acepta:ac.checked}});if(r.ok)return examen(r);err.textContent=r.error;err.hidden=false;if(r.aprobado)completar(10)}
       catch(x){err.textContent='No hay conexión con el servidor. Revise su internet e intente de nuevo.';err.hidden=false}
       ocupado(b)}},
     cam('nombre','Nombre completo',inp('nombre',{autocomplete:'name',maxlength:80}),'Así saldrá en el certificado.','todo'),
@@ -332,18 +488,18 @@ function examen(x){
 }
 function resultado(r){
   const z=$('#ev'),c=el('div',{class:'res',role:'status'},el('div',{class:'num'},r.puntaje+' %'));z.replaceChildren(el('div',{style:'height:22px'}),c);scrollTo(0,0);
-  if(r.aprobo){completar(8);
+  if(r.aprobo){completar(10);
     c.append(el('h2',{},r.rol==='Líder del proceso'?'¡Aprobó! Su proceso queda al día.':'¡Aprobó! Gracias por sumarse con su equipo.'),el('p',{},r.enviado?`Enviamos el certificado ${r.codigo} a ${r.correo}. Si no lo ve, revise la carpeta de correo no deseado.`:`Su aprobación quedó registrada con el código ${r.codigo}. El certificado tardará un poco más en llegar a ${r.correo}.`));
     if(r.mejora&&/^https:\/\/script\.google\.com\//.test(r.mejora)){S.mejora=r.mejora;guardar();z.append(tarjetaMejora(r.mejora))}
     if(r.explicaciones.length)z.append(el('h3',{style:'margin:34px 0 6px'},'Lo que falló, explicado'),...r.explicaciones.map(e=>el('div',{class:'it'},el('p',{},e.pregunta),el('p',{class:'fb'},el('b',{},e.correcta+'. '),e.porque))));
   }else{
     c.append(el('h2',{},'Aún no. Está cerca.'),el('p',{},`Acertó ${r.buenas} de ${r.total} y necesita ${info.minimo} %. Repase estos temas y vuelva a intentarlo; las preguntas cambiarán.`));
-    const T={'Política y objetivos':2,'El ciclo de mejora':2,'DOFA y estrategias':3,'Gestión del riesgo':4,'Clasificar el hallazgo':5,'Nivel RAM y plazos':6,'Causa raíz':6,'Plan y responsables':6,'Eficacia':6};
+    const T={'Procesos y sistema integrado':2,'Política y objetivos':4,'El ciclo de mejora':4,'DOFA y estrategias':5,'Gestión del riesgo':6,'Clasificar el hallazgo':7,'Nivel RAM y plazos':8,'Causa raíz':8,'Plan y responsables':8,'Eficacia':8};
     z.append(el('h3',{style:'margin:30px 0 12px'},'Temas por repasar'),el('div',{class:'ops'},...r.temas.map(t=>el('button',{class:'op',onclick:()=>ir(T[t]||2)},t))),el('div',{class:'sig'},el('button',{class:'btn',onclick:evaluacion},'Intentar de nuevo')));
   }
 }
 $('#menu').onclick=()=>{const a=$('#nav').classList.toggle('abre');$('#menu').setAttribute('aria-expanded',a)};
-const h0=+location.hash.slice(1)||0;ir(h0>0&&h0<9&&libre(h0)?h0:0);cargarInfo();
+const h0=+location.hash.slice(1)||0;ir(h0>0&&h0<11&&libre(h0)?h0:0);cargarInfo();
 </script>
 </body>
 </html>
